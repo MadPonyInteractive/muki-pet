@@ -34,7 +34,11 @@
 // shown is (pick + turn) mod N, read by container style queries, so the next
 // turn is always a different toy.
 //
-// No toys in a tantrum or a party (they move the same parts) or on a trip.
+// Toys also in a tantrum and a party (MPI-23): a toy's rules come last and win
+// over the parts those move, and a toy calms a tantrum (features/tantrum.ts).
+// Those drawings stay up long after they look over (the redraw waits while
+// you play with him), so leaving toys out there made the middle click give
+// food. No toys on a trip.
 
 import type { Mood } from '../../character/moods.ts'
 import { K, PLAYING, BED_ON, overNo, toyNo } from '../classes.ts'
@@ -52,8 +56,7 @@ const TURN = Math.max(...TOYS)
 // How long the pick stays on one number.
 const PICK_S = 0.19
 
-const NO_TOYS: Mood[] = ['asleep', 'tantrum', 'celebrate']
-const toysOn = (d: DrawCtx) => !NO_TOYS.includes(d.mood) && !d.visit && !d.options.pile?.visit
+const toysOn =(d: DrawCtx) => d.mood !== 'asleep' && !d.visit && !d.options.pile?.visit
 const bedOn = (d: DrawCtx) => d.mood === 'asleep'
 
 const overId = (k: number) => `o${k}`
@@ -295,6 +298,9 @@ const baseCss = () =>
   `.${PLAYING} :is(.${K.strip},.${K.pet}){visibility:hidden}` +
   `.${PLAYING} .${K.loop}{animation-play-state:paused}`
 
+// The face his play rests on: a toy calms a tantrum, so no angry lids then.
+const playMood = (mood: Mood): Mood => (mood === 'tantrum' ? 'neutral' : mood)
+
 function toysCss(d: DrawCtx): string {
   const n = TOYS.length
   const turns = TOYS.map((_, i) => i + 1)
@@ -308,8 +314,8 @@ function toysCss(d: DrawCtx): string {
     `@keyframes ypk{${turns.map((_, i) => `${(i * 100) / n}%{--tp:${i}}`).join('')}}` +
     `.${PLAYING}{animation-play-state:paused}` +
     turns.map((k) => `.${toyNo(k)}{--th:${k}}.${toyNo(k)} .${overNo(k)}{pointer-events:all}`).join('') +
-    when(0, shown(K.toyBag) + bagCss(d.mood)) +
-    when(1, shown(K.toyBall) + ballCss(d.mood))
+    when(0, shown(K.toyBag) + bagCss(playMood(d.mood))) +
+    when(1, shown(K.toyBall) + ballCss(playMood(d.mood)))
   )
 }
 

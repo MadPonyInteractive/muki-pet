@@ -5,15 +5,16 @@
 // stomps (MPI-19, Fabio 2026-11-23). The tantrum mood (character/moods.ts)
 // shows the marks and starts the `stomp` and `shake` loops; this file has the
 // marks and the keyframes. Hover or touch stops it while your hand is on him
-// (petting calms him), and play that lasts PLAY_MS calms him for the rest of
+// (petting calms him), a toy calms him while it is out, and play that lasts
+// PLAY_MS (a pet, a cookie or a toy) calms him for the rest of
 // the drawing (RAGE below). A trip (a prop or the paper pile) has no tantrum.
 
 import { SCALE } from '../../character/palette.ts'
 import { PLAY_MS } from '../../character/tuning.ts'
-import { K, moodClass } from '../classes.ts'
+import { K, PLAYING, moodClass } from '../classes.ts'
 import type { Feature } from '../feature.ts'
 import { r1 } from '../math.ts'
-import { calm } from '../parts/body-css.ts'
+import { RBIN, calm } from '../parts/body-css.ts'
 import { WHEEL_DX } from '../parts/body.ts'
 import { type Stop, timeline } from '../timeline.ts'
 
@@ -183,9 +184,18 @@ const heartCss = () =>
 const tantrumCss = () =>
   // A plain custom property: @property's "<number>" looks like a tag to the
   // app's sanitizer, which strips it. Unregistered, it animates as a flip.
-  `.${K.body}{--rage:1;animation:rage ${PLAY_MS / 1000}s step-end forwards paused}` +
-  `.${K.bot}:hover .${K.body},.${K.travel}:focus-within .${K.body}{animation-play-state:running}` +
+  // The switch sits on `.bot`, next to his fade-in: the punching bag animates
+  // `.bd`, which would throw the switch away and restart it (MPI-23). A toy
+  // calms him at once and, played with for PLAY_MS, for the rest of the drawing.
+  `.${K.bot}{--rage:1;animation:${RBIN},rage ${PLAY_MS / 1000}s step-end forwards;animation-play-state:running,paused}` +
+  `.${K.bot}:hover,.${K.travel}:focus-within .${K.bot},.${PLAYING} .${K.bot}{animation-play-state:running}` +
+  `.${PLAYING} .${K.bot}{--rage:0!important}` +
   `@keyframes rage{to{--rage:0}}` +
+  // Calmed, his angry eyes go for the rest of the drawing too (MPI-23, Fabio
+  // 2026-11-28: after a toy he was "still mad"). A toy's face is an animation,
+  // so when it ends the mood's eyes came back at once, with no GLOW wait.
+  // No transition: under a toy it flips unseen, under the hand it is the same.
+  `@container style(--rage:0){.${moodClass('tantrum')} :is(.${K.topL},.${K.topR}){transform:translateY(-3px);transition:none}.${moodClass('tantrum')} .${K.eye}{transform:none;transition:none}}` +
   `.${K.steam}{display:none;opacity:${RAGE}}` +
   // No tantrum on a trip: the drawing after it brings him back to his spot,
   // and the next burst 2 s in.
@@ -202,7 +212,8 @@ const tantrumCss = () =>
   // stomp came back alone 2 s later and the calm drawing caught him mid-stomp,
   // Fabio 2026-11-23); the !important rules only hold him still and hide the
   // marks.
-  `.${moodClass('tantrum')} .${K.bot}:hover .${K.hop}{animation:${run('stomp')};transform:none!important}` +
+  // (Not while a toy is out: its play has hops of its own.)
+  `.${moodClass('tantrum')}:not(.${PLAYING}) .${K.bot}:hover .${K.hop}{animation:${run('stomp')};transform:none!important}` +
   `.${moodClass('tantrum')} .${K.bot}:hover .${K.petTilt}{transform:none!important}` +
   `.${K.bot}:hover .${K.steam}{visibility:hidden}` +
   // Less motion: no head shake (the stomp goes with the hop, parts/body-css.ts),
