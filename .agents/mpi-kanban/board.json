@@ -5,10 +5,9 @@
     "todo": [
       "MPI-16"
     ],
-    "doing": [
-      "MPI-23"
-    ],
+    "doing": [],
     "done": [
+      "MPI-23",
       "MPI-24",
       "MPI-22",
       "MPI-21",

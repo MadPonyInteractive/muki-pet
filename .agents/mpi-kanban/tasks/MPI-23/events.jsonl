@@ -1,1 +1,2 @@
 {"schema": "mpi-kanban/event/v1", "type": "task.created", "id": "MPI-23", "at": "2026-11-26T22:40:37+00:00", "actor": "claude", "column": "doing", "title": "Middle click gives a toy every time, not a cookie"}
+{"schema": "mpi-kanban/event/v1", "type": "task.moved", "id": "MPI-23", "at": "2026-11-28T20:04:30+00:00", "actor": "claude", "from": "doing", "to": "done", "reason": "fix 27cab5c seen live by Fabio"}
