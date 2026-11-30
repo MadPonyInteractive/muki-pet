@@ -31,6 +31,8 @@ const { at, track } = timeline(CYCLE)
 // stays calm after you go, with no redraw (Fabio 2026-11-23: "okay right away").
 // The switch is an animation that runs only while you play and holds its end.
 const RAGE = 'var(--rage)'
+// The moods play consoles for the rest of the drawing (below, the face).
+const CONSOLED = ['lonely', 'mad', 'tantrum'] as const
 const byRage = (n: number, unit = '') => `calc(${n}${unit} * ${RAGE})`
 
 // Stop i of the burst (1 to SWINGS - 1): when it comes, and how strong it is
@@ -191,11 +193,16 @@ const tantrumCss = () =>
   `.${K.bot}:hover,.${K.travel}:focus-within .${K.bot},.${PLAYING} .${K.bot}{animation-play-state:running}` +
   `.${PLAYING} .${K.bot}{--rage:0!important}` +
   `@keyframes rage{to{--rage:0}}` +
-  // Calmed, his angry eyes go for the rest of the drawing too (MPI-23, Fabio
-  // 2026-11-28: after a toy he was "still mad"). A toy's face is an animation,
-  // so when it ends the mood's eyes came back at once, with no GLOW wait.
+  // Calmed, his sad or angry eyes go for the rest of the drawing too: lonely,
+  // mad and the tantrum are all want of attention, which play just gave him
+  // (MPI-23, MPI-25; Fabio 2026-11-28/29: after a toy he was "still mad", and
+  // a sad Muki couldn't be consoled). The brain's calm drawing waits until
+  // 25 s after you go (hold.ts), and until then a toy's or a cookie's face
+  // (an animation) gave the mood's eyes back at once, a pet's after GLOW.
   // No transition: under a toy it flips unseen, under the hand it is the same.
-  `@container style(--rage:0){.${moodClass('tantrum')} :is(.${K.topL},.${K.topR}){transform:translateY(-3px);transition:none}.${moodClass('tantrum')} .${K.eye}{transform:none;transition:none}}` +
+  `@container style(--rage:0){` +
+  `${CONSOLED.map((m) => `.${moodClass(m)} :is(.${K.topL},.${K.topR})`).join(',')}{transform:translateY(-3px);transition:none}` +
+  `${CONSOLED.map((m) => `.${moodClass(m)} :is(.${K.eye},.${K.gaze})`).join(',')}{transform:none;transition:none}}` +
   `.${K.steam}{display:none;opacity:${RAGE}}` +
   // No tantrum on a trip: the drawing after it brings him back to his spot,
   // and the next burst 2 s in.

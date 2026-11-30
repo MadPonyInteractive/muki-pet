@@ -79,3 +79,4 @@
 {"schema": "mpi-kanban/event/v1", "type": "task.moved", "id": "MPI-24", "at": "2026-11-27T15:52:55+00:00", "actor": "claude", "from": "doing", "to": "doing", "reason": "fix 05cb0be; waiting on Fabio's live test: perfect typed while Claude works"}
 {"schema": "mpi-kanban/event/v1", "type": "task.moved", "id": "MPI-24", "at": "2026-11-28T10:20:12+00:00", "actor": "claude", "from": "doing", "to": "done", "reason": "Fireworks seen live: typed, next-step box and question card (c8db504)"}
 {"schema": "mpi-kanban/event/v1", "type": "task.moved", "id": "MPI-23", "at": "2026-11-28T20:04:30+00:00", "actor": "claude", "from": "doing", "to": "done", "reason": "fix 27cab5c seen live by Fabio"}
+{"schema": "mpi-kanban/event/v1", "type": "task.created", "id": "MPI-25", "at": "2026-11-29T09:53:58+00:00", "actor": "claude", "column": "doing", "title": "A quick pet, cookie or toy doesn't calm a sad or mad Muki"}

@@ -56,7 +56,7 @@ const TURN = Math.max(...TOYS)
 // How long the pick stays on one number.
 const PICK_S = 0.19
 
-const toysOn =(d: DrawCtx) => d.mood !== 'asleep' && !d.visit && !d.options.pile?.visit
+const toysOn = (d: DrawCtx) => d.mood !== 'asleep' && !d.visit && !d.options.pile?.visit
 const bedOn = (d: DrawCtx) => d.mood === 'asleep'
 
 const overId = (k: number) => `o${k}`
