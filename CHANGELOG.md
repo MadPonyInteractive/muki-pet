@@ -2,6 +2,13 @@
 
 What changed in each version of Muki. The newest version comes first, and its number matches `version` in `muki-pet/.claude-plugin/plugin.json`.
 
+## 0.1.2 (2026-12-12)
+
+- Fireworks show every time you tell Claude it worked: with your mouse on him, right after you played with him, and again if you cheer in the middle of a party.
+- More cheers count: "1" picked on a question card, a cheer typed while Claude is still working, and dictated ones like "Perfect. That's exactly what I meant."
+- A quick pet, cookie or toy now cheers up a sad or mad Muki.
+- Middle-click gives a toy more reliably: also when the chat can scroll, and in a tantrum or a party. A toy calms a tantrum.
+
 ## 0.1.1 (2026-11-26)
 
 - Toys: middle-click the band (the wheel button) and he gets a punching bag or a ball, picked at random, and plays with it. Middle-click again to swap it for the other one; a left click puts it away. A right-click does the same, but Claude Desktop also shows its own menu on it.
