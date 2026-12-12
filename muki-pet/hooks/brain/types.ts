@@ -99,4 +99,6 @@ export type DrawingOptions = {
   visit?: { prop: Prop; from: number; n: number; elapsed: number }
   pile?: { count: number; visit?: { from: number; n: number; elapsed: number } }
   headset?: 'on' | 'drop' | 'lift'
+  // Which celebration this is: a new one is a new drawing, even over the last.
+  party?: number
 }

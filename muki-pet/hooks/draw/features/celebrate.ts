@@ -35,7 +35,10 @@ const burst = ([x, y, color]: (typeof BURSTS)[number]) => {
   )
 }
 
-const fireworks = () => `<g class="${K.fireworks}">${BURSTS.map(burst).join('')}</g>`
+// The party's number goes in as an attribute (Desktop's DOMPurify strips comments,
+// so a comment left two parties identical, 2026-12-05): a new party is a different source,
+// so Desktop starts a new frame instead of keeping the finished one.
+const fireworks = (n = 0) => `<g class="${K.fireworks}" data-party="${n}">${BURSTS.map(burst).join('')}</g>`
 
 // Only in the celebrate mood, so every other drawing stays as it was.
 const css = () =>
@@ -55,5 +58,5 @@ const css = () =>
 export const celebrate: Feature = {
   name: 'celebrate',
   drawingCss: d => (d.mood === 'celebrate' ? css() : ''),
-  slots: { behind: d => (d.mood === 'celebrate' ? fireworks() : '') },
+  slots: { behind: d => (d.mood === 'celebrate' ? fireworks(d.options.party) : '') },
 }

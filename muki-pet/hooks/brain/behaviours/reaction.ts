@@ -18,7 +18,7 @@ export class Reaction extends Behaviour<ReactionSlice> {
     return {}
   }
 
-  on(event: Event, slice: ReactionSlice, _ctx: Ctx): Result<ReactionSlice> {
+  on(event: Event, slice: ReactionSlice, ctx: Ctx): Result<ReactionSlice> {
     const effects: Request[] = []
     let flash = slice.flash
     const show = (mood: PassingMood) => {
@@ -41,7 +41,8 @@ export class Reaction extends Behaviour<ReactionSlice> {
         if (event.failed) show('sad')
         break
       case 'timer':
-        if (event.name === 'reaction.flash') flash = undefined
+        // Still waiting to be drawn: not over unseen (see `released`).
+        if (event.name === 'reaction.flash' && !ctx.state.slices.hold.deferred) flash = undefined
         break
       // A passing mood that waited for a visit or for you gets its full time
       // from the moment it is drawn.

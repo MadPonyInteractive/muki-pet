@@ -163,7 +163,8 @@ test('while your mouse is over him nothing redraws and no prop drops; what waite
   expect(has(r.effects, 'cancelTimer', 'hold.nearEnd')).toBe(true)
   r = go(r.state, { type: 'near', on: false })
   r = go(r.state, { type: 'timer', name: 'hold.nearEnd' })
-  expect(r.effects).toEqual([{ type: 'redraw' }])
+  // The alert's timer ran out while it waited, unseen: it gets its full time now.
+  expect(r.effects).toEqual([{ type: 'startTimer', name: 'reaction.flash', ms: passingMs('alert') }, { type: 'redraw' }])
   expect(nearHold(r.state)).toBe(false)
 })
 

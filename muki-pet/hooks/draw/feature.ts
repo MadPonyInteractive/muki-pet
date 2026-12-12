@@ -24,6 +24,9 @@ export type RobotOptions = {
   pile?: { count: number; visit?: { from: number; n: number; elapsed: number } }
   // His Remote Control headset (MPI-15): worn, or being put on or taken off.
   headset?: Headset
+  // Which celebration this is (brain/behaviours/celebrate.ts): the number makes
+  // each party a new drawing, so Desktop starts it afresh.
+  party?: number
 }
 
 export type Headset = 'on' | 'drop' | 'lift'

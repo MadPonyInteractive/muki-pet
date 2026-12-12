@@ -55,8 +55,11 @@ export class Hold extends Behaviour<HoldSlice> {
       if (s.deferred) effects.push({ type: 'emit', event: { type: 'released' } })
       s.deferred = false
     }
+    // Your "it worked" doesn't wait for your mouse: a party 25 s late looks
+    // broken, so he jumps home for it (Fabio, 2026-12-05). A visit still runs out.
+    const cheer = event.type === 'prompt' && event.confirmed
     const redraw = () => {
-      if (held(s)) {
+      if (held(s) && !cheer) {
         s.deferred = true
         return
       }
@@ -66,6 +69,7 @@ export class Hold extends Behaviour<HoldSlice> {
         afterVisit(v.end - ctx.now + AFTER_VISIT_MS)
         return
       }
+      release()
       effects.push({ type: 'redraw' })
     }
 
@@ -108,7 +112,8 @@ export class Hold extends Behaviour<HoldSlice> {
         }
         break
     }
-    if (ctx.wants) redraw()
+    // A cheer is a new party even when he is still in the last one.
+    if (ctx.wants || cheer) redraw()
     return { slice: s, effects }
   }
 }
