@@ -1,1 +1,2 @@
 {"schema": "mpi-kanban/event/v1", "type": "task.created", "id": "MPI-25", "at": "2026-11-29T09:53:58+00:00", "actor": "claude", "column": "doing", "title": "A quick pet, cookie or toy doesn't calm a sad or mad Muki"}
+{"schema": "mpi-kanban/event/v1", "type": "task.moved", "id": "MPI-25", "at": "2026-12-13T14:51:05+00:00", "actor": "claude", "from": "doing", "to": "done", "reason": "Released in 0.1.2, seen live; Fabio said close it."}
